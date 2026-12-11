@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+// To add your resume: put the PDF at public/resume.pdf and set hasPdf to true.
+const hasPdf = false;
+---
+<Base title="Resume">
+  <main class="page simple">
+    <h1 class="h1">Resume</h1>
+    {hasPdf
+      ? <iframe src="/resume.pdf" title="Kaitlyn Choi resume" class="pdf"></iframe>
+      : <p class="body-lg">[Resume coming soon.]</p>}
+  </main>
+</Base>
+
+<style>
+  .simple { max-width: 900px; display: flex; flex-direction: column; gap: var(--space-6); }
+  p { color: var(--text-secondary); }
+  .pdf { width: 100%; height: 80vh; border: 1px solid var(--border-default); border-radius: 12px; }
+</style>

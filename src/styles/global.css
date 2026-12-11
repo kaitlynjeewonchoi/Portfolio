@@ -1,0 +1,106 @@
+@import '@fontsource-variable/inter';
+
+/* ---------- Design tokens (mirrors the Figma design system) ---------- */
+:root {
+  /* Primitives */
+  --neutral-0: #ffffff;
+  --neutral-50: #fafafa;
+  --neutral-100: #f4f4f5;
+  --neutral-200: #e4e4e7;
+  --neutral-300: #d4d4d8;
+  --neutral-400: #a1a1aa;
+  --neutral-500: #71717a;
+  --neutral-600: #52525b;
+  --neutral-700: #3f3f46;
+  --neutral-800: #27272a;
+  --neutral-900: #18181b;
+  --neutral-950: #09090b;
+  --blue-50: #eef2f8;
+  --blue-100: #dce4f0;
+  --blue-200: #bac8df;
+  --blue-700: #2f4b7c;
+  --red-50: #fbeeec;
+  --red-200: #edc3bd;
+  --red-700: #a33a2e;
+
+  /* Color roles */
+  --background-default: var(--neutral-0);
+  --background-subtle: var(--neutral-50);
+  --background-muted: var(--neutral-100);
+  --background-accent: var(--blue-50);
+  --text-primary: var(--neutral-900);
+  --text-secondary: var(--neutral-600);
+  --text-tertiary: var(--neutral-500);
+  --text-inverse: var(--neutral-0);
+  --text-accent: var(--blue-700);
+  --border-default: var(--neutral-200);
+  --border-strong: var(--neutral-300);
+  --border-accent: var(--blue-200);
+  --text-negative: var(--red-700);
+  --background-negative: var(--red-50);
+  --border-negative: var(--red-200);
+
+  /* Spacing (4px base) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+  --space-32: 128px;
+
+  --header-h: 64px;
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Type styles ---------- */
+.display   { font-size: 56px; line-height: 64px; font-weight: 600; letter-spacing: -0.02em; }
+.h1        { font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.015em; }
+.h2        { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.01em; }
+.h3        { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.005em; }
+.h4        { font-size: 20px; line-height: 28px; font-weight: 600; }
+.body-lg   { font-size: 20px; line-height: 32px; }
+.body      { font-size: 16px; line-height: 26px; }
+.body-sm   { font-size: 14px; line-height: 22px; }
+.label     { font-size: 14px; line-height: 20px; font-weight: 500; }
+.caption   { font-size: 12px; line-height: 16px; }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px; line-height: 26px;
+  color: var(--text-primary);
+  background: var(--background-default);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--space-12);
+  background: var(--background-default);
+  border-bottom: 1px solid var(--border-default);
+}
+.site-header .name { text-decoration: none; }
+.site-header nav { display: flex; gap: var(--space-8); }
+.site-header nav a { text-decoration: none; color: var(--text-secondary); }
+.site-header nav a[aria-current='page'] { color: var(--text-primary); font-weight: 500; }
+.site-header nav a:hover { color: var(--text-primary); }
+
+/* ---------- Page shell ---------- */
+.page { padding: var(--space-16) 120px var(--space-24) var(--space-12); }
+
+@media (max-width: 1024px) {
+  .page { padding: var(--space-12) var(--space-6) var(--space-20); }
+  .site-header { padding: 0 var(--space-6); }
+  .site-header nav { gap: var(--space-5); }
+}
+
+/* Negative highlight for low stats in text: <span class="negative">1 of 6</span> */
+.negative { color: var(--text-negative); font-weight: 600; }

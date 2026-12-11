@@ -1,0 +1,113 @@
+---
+title: Expanding Smithsonian transcription archives to support educators
+cardMeta: Usability research · Oct–Dec 2026
+summary: Usability testing with six educators to make the Smithsonian Transcription Center easier to use in the classroom.
+order: 1
+---
+
+import ProjectMeta from '../../components/ProjectMeta.astro';
+import ResearchMap from '../../components/ResearchMap.astro';
+import Finding from '../../components/Finding.astro';
+import Figure from '../../components/Figure.astro';
+import TaskTable from '../../components/TaskTable.astro';
+
+{/*
+  HOW TO EDIT
+  - Plain paragraphs are just text. Leave a blank line between paragraphs.
+  - **Text in double asterisks** shows in the blue accent color (for key phrases).
+  - "## Name" starts a new section AND adds it to the side navigation.
+  - "### Title" is the big heading under the section name.
+*/}
+
+The Smithsonian Institution is the world’s largest museum, education, and research organization. The Smithsonian Transcription Center (STC) is a crowdsourcing platform where volunteers transcribe and review digitized Smithsonian collections, making historical, scientific, and cultural records easier to access and search.
+
+The STC asked our team to help **make the website more useful for educators in the classroom**. With this goal in mind, I wrote our research protocol and user tasks, then ran two of our six usability test sessions. Together, our team synthesized the findings, developed design recommendations for the three most pressing issues, and presented them to the STC team.
+
+<ProjectMeta items={[
+  { label: 'Product', value: 'Smithsonian Transcription Center' },
+  { label: 'Team', value: 'Myself and 2 other UX researchers' },
+  { label: 'Role', value: 'Research, Lo-fi design' },
+  { label: 'Tools', value: 'Figma, FigJam' },
+  { label: 'Timeline', value: 'Oct 2026 - Dec 2026' },
+  { label: 'Status', value: 'Recommendations delivered' },
+]} />
+
+## Research
+
+### Crafting research questions for target users
+
+The STC wanted to focus on serving educational resources for high school and college educators. Before drafting the protocol and tasks, I explored the website as a first-time user and noted questions I had related to how educators would interact with the transcription documents.
+
+Each research question below shaped a different part of the protocol:
+
+<ResearchMap rows={[
+  {
+    q: 'What type of educators would actually use the website’s collections?',
+    method: 'Pre-test questionnaire',
+    items: ['Subjects and grade levels taught', 'Years of experience', 'How often they use primary sources, etc.'],
+  },
+  {
+    q: 'Where would I look for course materials if I were an educator?',
+    method: 'Task 1',
+    items: ['First impressions', 'What participants assume they can do as educators from the home page'],
+  },
+  {
+    q: 'Would educators use the collections more to prepare lessons or to create assignments? What other uses might there be?',
+    method: 'Task 2-4 & Wrap-up',
+    items: ['Finding an active or completed transcription for a lesson and judging its use', 'Planning an assignment around it', 'Other potential uses'],
+  },
+]} />
+
+## Synthesis
+
+### Analyzing task results and quotes to pinpoint where educators struggled
+
+We recorded whether each participant met the success condition for each task:
+
+{/* Results: 'full', 'part', or 'none' for P1–P6. The "Full success" count updates automatically. Add low: true to show that count in red. */}
+<TaskTable rows={[
+  { task: 'T2: Find a project for a lesson', results: ['full', 'full', 'part', 'part', 'full', 'part'] },
+  { task: 'T3: Evaluate the project', results: ['none', 'none', 'part', 'none', 'none', 'full'], low: true },
+  { task: 'T4: Plan an assignment', results: ['part', 'none', 'full', 'full', 'none', 'part'], low: true },
+]} />
+
+To understand why participants struggled, we logged notable quotes from each session and ran a thematic analysis.
+
+<Figure
+  src="/images/stc-thematic-analysis.png"
+  alt="Spreadsheet of participant quotes, each paired with a takeaway and a problem category such as unclear terminology or insufficient project context."
+  caption="Thematic analysis on participant quotes"
+/>
+
+## Key findings
+
+### Uncovering three barriers that kept educators from using the website
+
+The thematic analysis revealed seven usability issues in total, and the team selected three issues with the most quotes to recommend design solutions on:
+
+<Finding
+  n="01"
+  title="Educators couldn’t tell how to use the website for teaching"
+  quote="“Based on this page alone… I cannot tell [how I’d use it].”"
+  by="Participant 2, graduate-level instructor and former high school English teacher"
+>
+The home page offers clear paths for volunteers, like getting started, transcribing, and exploring collections, but nothing for teachers looking for classroom material. Without a starting point, educators couldn’t connect the website to their courses.
+</Finding>
+
+<Finding
+  n="02"
+  title="The collection looks smaller than it is, and search is easy to miss"
+  quote="“Is there actually a wealth of other things in here that I’m not seeing?”"
+  by="Participant 1, after seeing both pages"
+>
+Active and completed projects live on separate pages. The active page showed just 10 projects while the completed page held more than 15,000, so the collection looked far smaller than it is. The search bar was also easy to miss.
+</Finding>
+
+<Finding
+  n="03"
+  title="Educators struggled to judge whether a project fits their class"
+  quote="“The way that [projects are] labeled right now, it’s just way too much work for me to think through.”"
+  by="Participant 2"
+>
+5 of 6 participants had trouble deciding whether a project would suit their subject or students. Project cards lead with archival titles and descriptions, while teachers looked for time period, relevant subjects, and audience.
+</Finding>

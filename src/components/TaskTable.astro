@@ -1,0 +1,67 @@
+---
+// Task success table. Each result is 'full', 'part', or 'none'.
+type Result = 'full' | 'part' | 'none';
+interface Props { rows: { task: string; results: Result[]; low?: boolean }[] }
+const { rows } = Astro.props;
+const participants = rows[0]?.results.length ?? 0;
+const labels: Record<Result, string> = {
+  full: 'Met the success condition on their own',
+  part: 'Met it in part, or with moderator help',
+  none: 'Did not meet it, or rejected the task',
+};
+---
+<figure class="task-table">
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" class="label">Task</th>
+          {Array.from({ length: participants }, (_, i) => <th scope="col" class="label p">P{i + 1}</th>)}
+          <th scope="col" class="label total">Full success</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row" class="task">{r.task}</th>
+            {r.results.map((res, i) => (
+              <td class="p">
+                <span class={`dot ${res}`} role="img" aria-label={`P${i + 1}: ${labels[res]}`}></span>
+              </td>
+            ))}
+            <td class:list={['total', { low: r.low }]}>{r.results.filter((x) => x === 'full').length} of {r.results.length}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="legend caption">
+    {(['full', 'part', 'none'] as Result[]).map((k) => (
+      <span class="legend-item"><span class={`dot ${k}`} aria-hidden="true"></span>{labels[k]}</span>
+    ))}
+  </figcaption>
+</figure>
+
+<style>
+  .task-table { margin: var(--space-6) 0 var(--space-8); display: flex; flex-direction: column; gap: var(--space-3); }
+  .scroll { border: 1px solid var(--border-default); border-radius: 12px; overflow-x: auto; background: var(--background-default); }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  thead th { background: var(--background-subtle); color: var(--text-tertiary); padding: var(--space-3) 0; text-align: left; }
+  tbody tr + tr, thead + tbody tr:first-child { border-top: 1px solid var(--border-default); }
+  tbody th, tbody td { padding: var(--space-4) 0; }
+  th:first-child { padding-left: 20px; }
+  th:last-child, td:last-child { padding-right: 20px; }
+  .task { text-align: left; font-weight: 600; color: var(--text-primary); }
+  .p { width: 56px; text-align: center; }
+  .total { width: 112px; text-align: right; }
+  td.total { font-weight: 600; color: var(--text-accent); }
+  td.total.low { color: var(--text-negative); }
+
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; vertical-align: middle; }
+  .dot.full { background: var(--blue-700); }
+  .dot.part { border: 1.5px solid var(--blue-700); background: linear-gradient(to right, var(--blue-700) 50%, transparent 50%); }
+  .dot.none { border: 1.5px solid var(--border-strong); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); color: var(--text-tertiary); }
+  .legend-item { display: inline-flex; align-items: center; gap: var(--space-2); }
+</style>

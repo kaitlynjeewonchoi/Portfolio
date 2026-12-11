@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+
+interface Props { title?: string; description?: string; }
+const { title, description = 'Kaitlyn Choi, interaction designer and UX researcher.' } = Astro.props;
+const fullTitle = title ? `${title} | Kaitlyn Choi` : 'Kaitlyn Choi';
+
+const path = Astro.url.pathname;
+const tabs = [
+  { label: 'Works', href: '/', active: path === '/' || path.startsWith('/work') },
+  { label: 'About', href: '/about', active: path.startsWith('/about') },
+  { label: 'Resume', href: '/resume', active: path.startsWith('/resume') },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/" class="name h4">Kaitlyn Choi</a>
+      <nav aria-label="Main">
+        {tabs.map((t) => (
+          <a href={t.href} class={t.active ? 'label' : 'body-sm'} aria-current={t.active ? 'page' : undefined}>{t.label}</a>
+        ))}
+      </nav>
+    </header>
+    <slot />
+  </body>
+</html>

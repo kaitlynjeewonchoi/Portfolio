@@ -1,0 +1,26 @@
+---
+// Project details grid (Product, Team, Role...) between two dividers.
+interface Props { items: { label: string; value: string }[] }
+const { items } = Astro.props;
+---
+<div class="meta">
+  {items.map((i) => (
+    <div>
+      <div class="label">{i.label}</div>
+      <div class="body">{i.value}</div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .meta {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5) var(--space-12);
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--border-default);
+    border-bottom: 1px solid var(--border-default);
+    margin: var(--space-12) 0 var(--space-4);
+  }
+  .label { color: var(--text-tertiary); margin-bottom: var(--space-1); }
+  @media (max-width: 640px) { .meta { grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-6); } }
+</style>

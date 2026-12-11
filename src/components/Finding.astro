@@ -1,0 +1,25 @@
+---
+// One key finding: label, title, explanation (the text between the tags), and a quote.
+interface Props { n: string; title: string; quote?: string; by?: string }
+const { n, title, quote, by } = Astro.props;
+---
+<section class="finding">
+  <div class="label accent">Finding {n}</div>
+  <h3 class="h3">{title}</h3>
+  <div class="text body"><slot /></div>
+  {quote && (
+    <blockquote>
+      <p class="body-lg">{quote}</p>
+      {by && <footer class="caption">— {by}</footer>}
+    </blockquote>
+  )}
+</section>
+
+<style>
+  .finding { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-8) 0; }
+  .finding + :global(.finding) { border-top: 1px solid var(--border-default); }
+  .accent { color: var(--text-accent); }
+  .text :global(p) { margin: 0; }
+  blockquote { border-left: 3px solid var(--border-accent); padding: var(--space-1) 0 var(--space-1) var(--space-5); display: flex; flex-direction: column; gap: var(--space-1); }
+  footer { color: var(--text-tertiary); }
+</style>

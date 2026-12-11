@@ -1,0 +1,39 @@
+---
+// Research question → what was asked, one row per question.
+interface Row { q: string; method: string; items: string[] }
+interface Props { rows: Row[] }
+const { rows } = Astro.props;
+---
+<div class="map">
+  <div class="head label"><span>Research questions</span><span></span><span>What was asked</span></div>
+  {rows.map((r, i) => (
+    <div class="row">
+      <div class="card q">
+        <div class="label accent">Q{i + 1}</div>
+        <p class="body">{r.q}</p>
+      </div>
+      <svg class="arrow" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M10 1l5 5-5 5M15 6H1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="card m">
+        <div class="label accent">{r.method}</div>
+        <ul class="body-sm">{r.items.map((it) => <li>{it}</li>)}</ul>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .map { display: flex; flex-direction: column; gap: var(--space-4); margin: var(--space-6) 0 0; }
+  .head, .row { display: grid; grid-template-columns: 1fr 24px 1fr; gap: var(--space-4); align-items: stretch; }
+  .head { color: var(--text-tertiary); }
+  .arrow { align-self: center; justify-self: center; color: var(--text-tertiary); }
+  .card { border-radius: 12px; padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+  .q { background: var(--background-default); border: 1px solid var(--border-default); }
+  .m { background: var(--background-accent); border: 1px solid var(--border-accent); }
+  .accent { color: var(--text-accent); }
+  ul { margin: 0; padding-left: 20px; color: var(--text-secondary); }
+  @media (max-width: 720px) {
+    .head { display: none; }
+    .row { grid-template-columns: 1fr; gap: var(--space-2); }
+    .arrow { transform: rotate(90deg); }
+  }
+</style>
