@@ -30,7 +30,7 @@ const toc = [{ slug: 'overview', text: 'Overview' }, ...headings.filter((h) => h
 </Base>
 
 <style>
-  .case-study { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+  .case-study { display: grid; grid-template-columns: 176px minmax(0, 1000px); gap: var(--space-12); align-items: start; }
   .toc { position: sticky; top: calc(var(--header-h) + var(--space-16)); }
   .toc-title { text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: var(--space-3); }
   .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -40,6 +40,8 @@ const toc = [{ slug: 'overview', text: 'Overview' }, ...headings.filter((h) => h
 
   /* Long-form content */
   .prose { min-width: 0; }
+  /* Body text stays at a comfortable line length; images, tables and cards use the full 1000px. */
+  .prose > :global(:is(p, h2, h3, ul, ol)) { max-width: 720px; }
   .prose :global(h1) { margin-bottom: var(--space-12); }
   .prose :global([id]) { scroll-margin-top: calc(var(--header-h) + var(--space-8)); }
   .prose :global(p) { margin-bottom: var(--space-5); }
