@@ -84,8 +84,8 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
   position: sticky; top: 0; z-index: 10;
   height: var(--header-h);
   display: flex; align-items: center; justify-content: space-between;
-  /* Right padding grows so the name and links never span more than 1000px. */
-  padding: 0 max(var(--space-12), calc(100% - var(--space-12) - 1000px)) 0 var(--space-12);
+  /* Right padding grows so the name and links never span more than 1224px (contents menu + gap + 1000px content). */
+  padding: 0 max(120px, calc(100% - var(--space-12) - 1224px)) 0 var(--space-12);
   background: var(--background-default);
   border-bottom: 1px solid var(--border-default);
 }
@@ -100,8 +100,8 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 
 /* Wide screens: at least 100px of side padding on the header and page. */
 @media (min-width: 1440px) {
-  .site-header { padding: 0 max(100px, calc(100% - 100px - 1000px)) 0 100px; }
-  .page { padding-left: 100px; padding-right: 120px; }
+  .site-header { padding: 0 max(100px, calc(100% - 100px - 1224px)) 0 100px; }
+  .page { padding-left: 100px; padding-right: 100px; }
 }
 
 @media (max-width: 1024px) {
