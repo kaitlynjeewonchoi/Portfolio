@@ -1,21 +1,24 @@
 ---
 title: Expanding Smithsonian transcription archives to support educators
-cardMeta: Usability research · Oct–Dec 2026
+cardMeta: Oct - Dec 2026
 summary: Usability testing with six educators to make the Smithsonian Transcription Center easier to use in the classroom.
+thumbnail: /images/stc-thumbnail.png
 order: 1
 ---
 
 import ProjectMeta from '../../components/ProjectMeta.astro';
 import ResearchMap from '../../components/ResearchMap.astro';
 import Figure from '../../components/Figure.astro';
-import TaskTable from '../../components/TaskTable.astro';
+import TaskStats from '../../components/TaskStats.astro';
 import Blockers from '../../components/Blockers.astro';
 import PullQuote from '../../components/PullQuote.astro';
+import LinkButton from '../../components/LinkButton.astro';
 
 {/*
   HOW TO EDIT
   - Plain paragraphs are just text. Leave a blank line between paragraphs.
   - **Text in double asterisks** shows in the blue accent color (for key phrases).
+  - <span class="negative">Text</span> shows in red (for problems).
   - "## Name" starts a new section AND adds it to the side navigation.
   - "### Title" is the big heading under the section name.
 */}
@@ -53,14 +56,14 @@ Each research question below shaped a different part of the protocol:
     items: ['Stay on the home page and tell us your first impression.', 'Who do you think uses this website? For what?', 'How do you think you could use the website?'],
   },
   {
-    q: 'What information or key words would they start looking for to find potential course materials?',
+    q: 'What information/key words would they start looking for to find potential course materials?',
     method: 'Task 2: Find a project',
-    items: ['Show us how you would find a potential project to use for your course or students. How did you decide where to start looking?'],
+    items: ['Show us how you would find a potential project to use for your course/students. How did you decide where to start looking?'],
   },
   {
     q: 'Do they have enough information to decide whether a project is useful?',
     method: 'Task 3: Evaluate project',
-    items: ['Decide if the project you found would be useful for your course or students.'],
+    items: ['Decide if the project you found would be useful for your course/students.'],
   },
   {
     q: 'How would educators use the documents? Planning lessons? Assignments?',
@@ -69,34 +72,35 @@ Each research question below shaped a different part of the protocol:
   },
 ]} />
 
+<div class="actions">
+  <LinkButton href="https://docs.google.com/document/d/1BMk4u-6oLMlWSaG7i-_Ti9F1er_vKfNbc6lGPlHYIQQ/edit?usp=sharing">Full research protocol</LinkButton>
+</div>
+
 ## Data analysis
 
 ### Educators struggled to judge whether a project fits their class.
 
 We recorded whether each participant met the success condition for each task:
 
-{/* Results: 'full', 'part', or 'none' for P1–P6. The "Full success" count updates automatically. Add low: true to show that count in red. */}
-<TaskTable rows={[
-  { task: 'Task 2: Find a project', results: ['full', 'full', 'part', 'part', 'full', 'part'] },
-  { task: 'Task 3: Evaluate project', results: ['none', 'none', 'part', 'none', 'none', 'full'], low: true },
-  { task: 'Task 4: Plan an assignment', results: ['part', 'none', 'full', 'full', 'none', 'part'], low: true },
+<TaskStats items={[
+  { task: 'Task 2: Find a project', value: '3/6' },
+  { task: 'Task 3: Evaluate project', value: '1/6', low: true },
+  { task: 'Task 4: Plan an assignment', value: '2/6', low: true },
 ]} />
 
-While participants successfully found the ‘Transcribe and Review’ page that lists projects, **most of them struggled to find the right project for their classroom**. To understand where users had the most difficulty, we logged notable quotes from each session and ran a thematic analysis.
-
-<Figure
-  src="/images/stc-thematic-analysis.png"
-  alt="Spreadsheet of participant quotes, each paired with a takeaway and a problem category such as unclear terminology or insufficient project context."
-  caption="Thematic analysis on participant quotes"
-/>
+While participants successfully found the ‘Transcribe and Review’ page that lists projects, <span class="negative">most of them struggled to find the right project for their classroom</span>. To understand where users had the most difficulty, we logged notable quotes from each session and ran a thematic analysis.
 
 The analysis surfaced seven usability issues in total, and we each took one of the three with the most supporting quotes to solve.
+
+<div class="actions">
+  <LinkButton href="https://docs.google.com/spreadsheets/d/1AX1-_89Kvc9PKa6duGCWdNqM2TAZ0NvirgLK0VAiwVQ/edit?usp=sharing">Full thematic analysis</LinkButton>
+</div>
 
 ## Key insight
 
 ### Project cards made educators read when they needed to scan.
 
-**5 of 6 participants** struggled with scanning the project cards to find an appropriate project on the ‘Transcribe and Review’ page. Participant quotes pointed to **three blockers** that contributed to this issue:
+<span class="negative">5 of 6 participants</span> struggled with scanning the project cards to find an appropriate project on the ‘Transcribe and Review’ page. Participant quotes pointed to <span class="negative">three blockers</span> that contributed to this issue:
 
 <Blockers items={[
   { title: 'Lack of guidance', text: 'Some participants wanted the cards to explain the intended audience for each project, such as students interested in a particular topic or educators who teach a related subject.' },
@@ -133,6 +137,11 @@ We put our data, detailed analysis, and recommendations in a report and presente
 </PullQuote>
 
 Stephanie mentioned that the STC team was already working on ideas similar to some of our recommendations prior to our involvement. Once these changes ship, we would be able to truly validate our solutions through follow-up interviews or usage data.
+
+<div class="actions">
+  <LinkButton href="https://drive.google.com/file/d/1fhoQeZzNyAS7hq0LIQwyLcetzfFvijYx/view?usp=sharing">See report</LinkButton>
+  <LinkButton variant="secondary" href="https://drive.google.com/file/d/1j1pChZU0Nh4QGArd3CHw6fL6l4a3gn2y/view?usp=sharing">See presentation</LinkButton>
+</div>
 
 ## Reflection
 

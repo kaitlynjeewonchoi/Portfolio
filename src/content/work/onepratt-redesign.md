@@ -1,6 +1,6 @@
 ---
 title: OnePratt redesign
-cardMeta: "[Project type · Timeline]"
+cardMeta: Sep - Dec 2026
 summary: "[One-sentence summary of the project]"
 order: 2
 comingSoon: true

@@ -1,0 +1,22 @@
+---
+// Task success summary cards. low: true shows the card in red.
+interface Props { items: { task: string; value: string; low?: boolean }[] }
+const { items } = Astro.props;
+---
+<div class="task-stats">
+  {items.map((s) => (
+    <div class:list={['stat', { low: s.low }]}>
+      <div class="label task">{s.task}</div>
+      <div class="value">{s.value}</div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .task-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-6); margin: var(--space-6) 0 var(--space-8); }
+  .stat { background: var(--background-accent); border: 1px solid var(--border-accent); border-radius: 12px; padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+  .stat.low { background: var(--background-negative); border-color: var(--border-negative); }
+  .task { color: var(--text-primary); font-weight: 600; }
+  .value { font-size: 40px; line-height: 48px; font-weight: 500; letter-spacing: -0.015em; color: var(--text-accent); }
+  .low .value { color: var(--text-negative); }
+</style>

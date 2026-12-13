@@ -7,7 +7,7 @@ const fullTitle = title ? `${title} | Kaitlyn Choi` : 'Kaitlyn Choi';
 
 const path = Astro.url.pathname;
 const tabs = [
-  { label: 'Works', href: '/', active: path === '/' || path.startsWith('/work') },
+  { label: 'Work', href: '/', active: path === '/' || path.startsWith('/work') },
   { label: 'About', href: '/about', active: path.startsWith('/about') },
   { label: 'Resume', href: '/resume', active: path.startsWith('/resume') },
 ];

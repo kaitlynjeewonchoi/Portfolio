@@ -5,7 +5,7 @@ interface Props { rows: Row[] }
 const { rows } = Astro.props;
 ---
 <div class="map">
-  <div class="head label"><span>Research questions</span><span></span><span>What was asked</span></div>
+  <div class="head label"><span>Research questions</span><span></span><span>What was asked (Paraphrased)</span></div>
   {rows.map((r, i) => (
     <div class="row">
       <div class="card q">

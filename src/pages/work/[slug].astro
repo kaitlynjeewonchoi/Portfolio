@@ -48,6 +48,7 @@ const toc = [{ slug: 'overview', text: 'Overview' }, ...headings.filter((h) => h
   .prose :global(h3:not(.h3)) { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.005em; margin-bottom: var(--space-6); }
   .prose :global(.finding h3) { margin: 0; }
   .prose :global(.finding p) { margin: 0; }
+  .prose :global(.actions) { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-6) 0 0; }
 
   @media (max-width: 1024px) {
     .case-study { display: block; }
