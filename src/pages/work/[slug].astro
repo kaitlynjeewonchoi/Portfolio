@@ -40,8 +40,6 @@ const toc = [{ slug: 'overview', text: 'Overview' }, ...headings.filter((h) => h
 
   /* Long-form content */
   .prose { min-width: 0; }
-  /* Body text stays at a comfortable line length; images, tables and cards use the full 1000px. */
-  .prose > :global(:is(p, h2, h3, ul, ol)) { max-width: 720px; }
   .prose :global(h1) { margin-bottom: var(--space-12); }
   .prose :global([id]) { scroll-margin-top: calc(var(--header-h) + var(--space-8)); }
   .prose :global(p) { margin-bottom: var(--space-5); }
