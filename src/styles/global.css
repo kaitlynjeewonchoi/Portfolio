@@ -95,6 +95,8 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 .site-header nav a { text-decoration: none; color: var(--text-secondary); }
 .site-header nav a[aria-current='page'] { color: var(--text-primary); font-weight: 500; }
 .site-header nav a:hover { color: var(--text-primary); }
+/* About and Resume aren't ready yet: shown, but not clickable. */
+.site-header nav .nav-disabled { color: var(--text-secondary); cursor: default; }
 
 /* ---------- Page shell ---------- */
 .page { padding: var(--space-16) max(var(--space-12), calc((100% - 1224px) / 2)) var(--space-24); }
