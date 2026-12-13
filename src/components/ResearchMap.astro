@@ -15,7 +15,9 @@ const { rows } = Astro.props;
       <svg class="arrow" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M10 1l5 5-5 5M15 6H1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="card m">
         <div class="label accent">{r.method}</div>
-        <ul class="body-sm">{r.items.map((it) => <li>{it}</li>)}</ul>
+        {r.items.length === 1
+          ? <p class="body-sm single">{r.items[0]}</p>
+          : <ul class="body-sm">{r.items.map((it) => <li>{it}</li>)}</ul>}
       </div>
     </div>
   ))}
@@ -31,6 +33,7 @@ const { rows } = Astro.props;
   .m { background: var(--background-accent); border: 1px solid var(--border-accent); }
   .accent { color: var(--text-accent); }
   ul { margin: 0; padding-left: 20px; color: var(--text-secondary); }
+  .single { margin: 0 !important; color: var(--text-secondary); }
   @media (max-width: 720px) {
     .head { display: none; }
     .row { grid-template-columns: 1fr; gap: var(--space-2); }
