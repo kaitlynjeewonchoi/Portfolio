@@ -84,8 +84,9 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
   position: sticky; top: 0; z-index: 10;
   height: var(--header-h);
   display: flex; align-items: center; justify-content: space-between;
-  /* Right padding grows so the name and links never span more than 1224px (contents menu + gap + 1000px content). */
-  padding: 0 max(120px, calc(100% - var(--space-12) - 1224px)) 0 var(--space-12);
+  /* Equal side padding; once the screen is wide enough, the 1224px content area
+     (contents menu + gap + 1000px content) is centered. */
+  padding: 0 max(var(--space-12), calc((100% - 1224px) / 2));
   background: var(--background-default);
   border-bottom: 1px solid var(--border-default);
 }
@@ -96,12 +97,12 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 .site-header nav a:hover { color: var(--text-primary); }
 
 /* ---------- Page shell ---------- */
-.page { padding: var(--space-16) 120px var(--space-24) var(--space-12); }
+.page { padding: var(--space-16) max(var(--space-12), calc((100% - 1224px) / 2)) var(--space-24); }
 
 /* Wide screens: at least 100px of side padding on the header and page. */
 @media (min-width: 1440px) {
-  .site-header { padding: 0 max(100px, calc(100% - 100px - 1224px)) 0 100px; }
-  .page { padding-left: 100px; padding-right: 100px; }
+  .site-header { padding: 0 max(100px, calc((100% - 1224px) / 2)); }
+  .page { padding-left: max(100px, calc((100% - 1224px) / 2)); padding-right: max(100px, calc((100% - 1224px) / 2)); }
 }
 
 @media (max-width: 1024px) {
