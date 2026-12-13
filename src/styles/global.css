@@ -97,6 +97,12 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 /* ---------- Page shell ---------- */
 .page { padding: var(--space-16) 120px var(--space-24) var(--space-12); }
 
+/* Wide screens: at least 100px of side padding on the header and page. */
+@media (min-width: 1440px) {
+  .site-header { padding: 0 100px; }
+  .page { padding-left: 100px; padding-right: 120px; }
+}
+
 @media (max-width: 1024px) {
   .page { padding: var(--space-12) var(--space-6) var(--space-20); }
   .site-header { padding: 0 var(--space-6); }
