@@ -7,9 +7,10 @@ order: 1
 
 import ProjectMeta from '../../components/ProjectMeta.astro';
 import ResearchMap from '../../components/ResearchMap.astro';
-import Finding from '../../components/Finding.astro';
 import Figure from '../../components/Figure.astro';
 import TaskTable from '../../components/TaskTable.astro';
+import Blockers from '../../components/Blockers.astro';
+import PullQuote from '../../components/PullQuote.astro';
 
 {/*
   HOW TO EDIT
@@ -21,13 +22,13 @@ import TaskTable from '../../components/TaskTable.astro';
 
 The Smithsonian Institution is the world’s largest museum, education, and research organization. The Smithsonian Transcription Center (STC) is a crowdsourcing platform where volunteers transcribe and review digitized Smithsonian collections, making historical, scientific, and cultural records easier to access and search.
 
-The STC asked our team to help **make the website more useful for educators in the classroom**. With this goal in mind, I wrote our research protocol and user tasks, then ran two of our six usability test sessions. Together, our team synthesized the findings, developed design recommendations for the three most pressing issues, and presented them to the STC team.
+The STC asked our team to help **make the website more useful for educators in the classroom**. With this goal in mind, I wrote our research protocol, including all tasks, then ran two of our six usability test sessions. Together, our team synthesized the findings to identify usability issues and recommend solutions. This case study covers the issue I took on and my design solution for it.
 
 <ProjectMeta items={[
   { label: 'Product', value: 'Smithsonian Transcription Center' },
-  { label: 'Team', value: 'Myself and 2 other UX researchers' },
-  { label: 'Role', value: 'Research, Lo-fi design' },
-  { label: 'Tools', value: 'Figma, FigJam' },
+  { label: 'Team', value: 'Myself, 2 other UX researchers' },
+  { label: 'My role', value: 'Research, Lo-fi design' },
+  { label: 'Tools', value: 'Figma, FigJam, Google Forms, Google Sheets, Private Panels, Webex' },
   { label: 'Timeline', value: 'Oct 2026 - Dec 2026' },
   { label: 'Status', value: 'Recommendations delivered' },
 ]} />
@@ -36,7 +37,7 @@ The STC asked our team to help **make the website more useful for educators in t
 
 ### Crafting research questions for target users
 
-The STC wanted to focus on serving educational resources for high school and college educators. Before drafting the protocol and tasks, I explored the website as a first-time user and noted questions I had related to how educators would interact with the transcription documents.
+The STC wanted to focus on serving educational resources for **high school and college educators**. Before drafting the protocol and tasks, I explored the website as a first-time user and noted questions I had related to how educators would interact with the active and completed transcription projects.
 
 Each research question below shaped a different part of the protocol:
 
@@ -47,31 +48,41 @@ Each research question below shaped a different part of the protocol:
     items: ['Subjects and grade levels taught', 'Years of experience', 'How often they use primary sources, etc.'],
   },
   {
-    q: 'Where would I look for course materials if I were an educator?',
-    method: 'Task 1',
-    items: ['First impressions', 'What participants assume they can do as educators from the home page'],
+    q: 'Do educators feel confident enough that the site has useful resources at first glance?',
+    method: 'Task 1: First impressions',
+    items: ['Stay on the home page and tell us your first impression.', 'Who do you think uses this website? For what?', 'How do you think you could use the website?'],
   },
   {
-    q: 'Would educators use the collections more to prepare lessons or to create assignments? What other uses might there be?',
-    method: 'Task 2-4 & Wrap-up',
-    items: ['Finding an active or completed transcription for a lesson and judging its use', 'Planning an assignment around it', 'Other potential uses'],
+    q: 'What information or key words would they start looking for to find potential course materials?',
+    method: 'Task 2: Find a project',
+    items: ['Show us how you would find a potential project to use for your course or students. How did you decide where to start looking?'],
+  },
+  {
+    q: 'Do they have enough information to decide whether a project is useful?',
+    method: 'Task 3: Evaluate project',
+    items: ['Decide if the project you found would be useful for your course or students.'],
+  },
+  {
+    q: 'How would educators use the documents? Planning lessons? Assignments?',
+    method: 'Task 4: Design an assignment + Wrap-up',
+    items: ['Design a potential assignment involving this document. Are there any other uses you can think of?'],
   },
 ]} />
 
-## Synthesis
+## Data analysis
 
-### Analyzing task results and quotes to pinpoint where educators struggled
+### Educators struggled to judge whether a project fits their class.
 
 We recorded whether each participant met the success condition for each task:
 
 {/* Results: 'full', 'part', or 'none' for P1–P6. The "Full success" count updates automatically. Add low: true to show that count in red. */}
 <TaskTable rows={[
-  { task: 'T2: Find a project for a lesson', results: ['full', 'full', 'part', 'part', 'full', 'part'] },
-  { task: 'T3: Evaluate the project', results: ['none', 'none', 'part', 'none', 'none', 'full'], low: true },
-  { task: 'T4: Plan an assignment', results: ['part', 'none', 'full', 'full', 'none', 'part'], low: true },
+  { task: 'Task 2: Find a project', results: ['full', 'full', 'part', 'part', 'full', 'part'] },
+  { task: 'Task 3: Evaluate project', results: ['none', 'none', 'part', 'none', 'none', 'full'], low: true },
+  { task: 'Task 4: Plan an assignment', results: ['part', 'none', 'full', 'full', 'none', 'part'], low: true },
 ]} />
 
-To understand why participants struggled, we logged notable quotes from each session and ran a thematic analysis.
+While participants successfully found the ‘Transcribe and Review’ page that lists projects, **most of them struggled to find the right project for their classroom**. To understand where users had the most difficulty, we logged notable quotes from each session and ran a thematic analysis.
 
 <Figure
   src="/images/stc-thematic-analysis.png"
@@ -79,35 +90,54 @@ To understand why participants struggled, we logged notable quotes from each ses
   caption="Thematic analysis on participant quotes"
 />
 
-## Key findings
+The analysis surfaced seven usability issues in total, and we each took one of the three with the most supporting quotes to solve.
 
-### Uncovering three barriers that kept educators from using the website
+## Key insight
 
-The thematic analysis revealed seven usability issues in total, and the team selected three issues with the most quotes to recommend design solutions on:
+### Project cards made educators read when they needed to scan.
 
-<Finding
-  n="01"
-  title="Educators couldn’t tell how to use the website for teaching"
-  quote="“Based on this page alone… I cannot tell [how I’d use it].”"
-  by="Participant 2, graduate-level instructor and former high school English teacher"
->
-The home page offers clear paths for volunteers, like getting started, transcribing, and exploring collections, but nothing for teachers looking for classroom material. Without a starting point, educators couldn’t connect the website to their courses.
-</Finding>
+**5 of 6 participants** struggled with scanning the project cards to find an appropriate project on the ‘Transcribe and Review’ page. Participant quotes pointed to **three blockers** that contributed to this issue:
 
-<Finding
-  n="02"
-  title="The collection looks smaller than it is, and search is easy to miss"
-  quote="“Is there actually a wealth of other things in here that I’m not seeing?”"
-  by="Participant 1, after seeing both pages"
->
-Active and completed projects live on separate pages. The active page showed just 10 projects while the completed page held more than 15,000, so the collection looked far smaller than it is. The search bar was also easy to miss.
-</Finding>
+<Blockers items={[
+  { title: 'Lack of guidance', text: 'Some participants wanted the cards to explain the intended audience for each project, such as students interested in a particular topic or educators who teach a related subject.' },
+  { title: 'Inconsistent placement of relevant information', text: 'A history professor looked for time periods and an information science professor for key words like “computer,” but these details were missing in some projects. Some projects put these details in the title, and others only in the full description.' },
+  { title: 'Dense descriptions', text: 'Every card shows a preview of the first three lines of the project description. Some participants were overwhelmed by the long descriptions, especially as the cards are stacked one after another on the page.' },
+]} />
 
-<Finding
-  n="03"
-  title="Educators struggled to judge whether a project fits their class"
-  quote="“The way that [projects are] labeled right now, it’s just way too much work for me to think through.”"
-  by="Participant 2"
->
-5 of 6 participants had trouble deciding whether a project would suit their subject or students. Project cards lead with archival titles and descriptions, while teachers looked for time period, relevant subjects, and audience.
-</Finding>
+<Figure
+  bare
+  src="/images/stc-project-cards-current.png"
+  alt="Current project cards on the ‘Transcribe and Review’ page, annotated with the three blockers. 1, Lack of guidance: participants were looking for cues such as relevant subjects or target audience; quote: “Maybe if it said… we recommend this if you are interested in learning about [certain subjects], that would be helpful.” 2, Inconsistent placement of relevant information: details educators looked for, like time period or subject key words, were often missing or scattered in different places. 3, Dense descriptions: participants found the 3-line description previews overwhelming and hard to scan for anything relevant to their teaching; quote: “The way that [projects are] labeled right now, it’s just way too much work for me to think through.”"
+/>
+
+## Recommendation
+
+### Add teaching guidance, place key details consistently, and shorten descriptions.
+
+To help educators quickly discern whether a project fits their course, I proposed **three changes** on the project card that each correspond to the identified blockers:
+
+<Figure
+  bare
+  src="/images/stc-project-card-recommended.png"
+  alt="Recommended project card design, annotated. 1, Additional guidance: a ‘How educators can use this’ dropdown suggests a sample lesson plan with assignment instructions and learning objectives. 2-1, Consistent placement of relevant information: subject key words are always shown as tags within the same dropdown. 2-2: the time period is always listed with the document source details and marked with a recognizable icon. 3, Shorter description: a one-sentence summary replaces the full description, and its muted text color lets details relevant to educators stand out."
+/>
+
+## Impact
+
+### Validating findings and design solutions
+
+We put our data, detailed analysis, and recommendations in a report and presented key insights to Stephanie, a stakeholder who has a background in education herself. Drawing on her experience designing resources for teachers, she confirmed the recommendations address what teachers need on the website:
+
+<PullQuote by="Stephanie Greenhut, STC program manager">
+“Your recommendations were really, really spot on with priorities for teachers using sites (...) you gotta give them what they want or they’re going away.”
+</PullQuote>
+
+Stephanie mentioned that the STC team was already working on ideas similar to some of our recommendations prior to our involvement. Once these changes ship, we would be able to truly validate our solutions through follow-up interviews or usage data.
+
+## Reflection
+
+### Ask what is missing, not just what is wrong.
+
+My biggest takeaway was that **asking what’s missing**, even after a participant names a visible frustration, can lead to additional insights.
+
+In several sessions, participants called out the dense project descriptions right away, but they only mentioned that they were expecting to see details like time periods or teaching guidance once the facilitator asked if anything was missing.

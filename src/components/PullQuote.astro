@@ -1,0 +1,19 @@
+---
+// Large standalone quote (matches the Quote/Large style in Figma).
+interface Props { by: string }
+const { by } = Astro.props;
+---
+<figure class="pull-quote">
+  <blockquote><slot /></blockquote>
+  <figcaption class="label">— {by}</figcaption>
+</figure>
+
+<style>
+  .pull-quote { margin: var(--space-8) 0; display: flex; flex-direction: column; gap: var(--space-3); }
+  blockquote { font-size: 40px; line-height: 52px; letter-spacing: -0.01em; color: var(--text-accent); }
+  blockquote :global(p) { margin: 0; }
+  figcaption { color: var(--text-tertiary); text-align: right; }
+  @media (max-width: 720px) {
+    blockquote { font-size: 28px; line-height: 36px; }
+  }
+</style>

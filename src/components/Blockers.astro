@@ -1,0 +1,24 @@
+---
+// Numbered list of blockers: a bold title and a one-sentence description each.
+interface Props { items: { title: string; text: string }[] }
+const { items } = Astro.props;
+---
+<ol class="blockers">
+  {items.map((b, i) => (
+    <li>
+      <span class="num label" aria-hidden="true">{i + 1}</span>
+      <div>
+        <div class="title">{b.title}</div>
+        <p class="body">{b.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .blockers { list-style: none; padding: 0; margin: var(--space-6) 0; display: flex; flex-direction: column; gap: var(--space-5); }
+  li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+  .num { width: 24px; height: 24px; border-radius: 50%; background: var(--text-negative); color: var(--text-inverse); display: grid; place-items: center; font-size: 12px; margin-top: 1px; }
+  .title { font-weight: 600; color: var(--text-primary); }
+  p { margin: 0 !important; color: var(--text-secondary); }
+</style>
