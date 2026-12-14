@@ -91,7 +91,7 @@ Before suggesting final design solutions, our team built a lo-fi paper prototype
 We then ran a usability test with five participants to see if they could complete common student tasks with the new design, which revealed <span class="negative">three usability issues</span> with the lo-fi design:
 
 <Blockers items={[
-  { title: 'Unintuitive way to add favorites', text: 'Participants didn’t realize the edit icon was how they' },
+  { title: 'Unintuitive way to add favorites', text: 'Participants didn’t realize the edit icon was how they can add and remove favorited apps from the home page.' },
   { title: 'Vague app names', text: 'Some apps had names that participants were not familiar with. There was also no context explaining what each app does. While the lo-fi prototype had tooltip icons next to some names, the tooltip message was not written yet.' },
   { title: 'Overlapping categories', text: 'Participants could not tell the difference between the categories ‘Student Life & Support’ and ‘Campus Resources’.' },
 ]} />
@@ -136,7 +136,7 @@ Try the mid-fi prototype to see every solution and interaction in action. For mo
   <LinkButton variant="secondary" href="https://www.figma.com/proto/Zcv83WydfBsyBCEBG77pbs/Info643---Final-Presentation?node-id=1-32&viewport=33%2C-88%2C0.55&t=u4unKkveHgYf8gp3-8&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&hide-ui=1">Mid-fi presentation</LinkButton>
 </div>
 
-## Next steps
+## Reflection
 
 ### Validating mid-fi design to present to real stakeholders
 
@@ -147,5 +147,9 @@ Before submitting to InfoShow, I want to <span class="highlight">validate the mi
 <Steps items={[
   { title: 'Tree test the new categories', text: 'The Campus and Events split came from 3 participants’ confusion, but the new names haven’t been tested on their own.' },
   { title: 'Re-run the four tasks on the mid-fi prototype', text: 'Paying a bill, registering, pinning an app, and opening Canvas would show whether the changes hold up beyond paper.' },
-  { title: 'Audit app names with the teams that own them', text: 'Some unclear names are out of date. Launchpad, for example, is being replaced by PrattAnyware, so the fix there is a rename, not only a description.' },
+  { title: 'Confirm whether external and third-party apps can be renamed', text: 'While we added tooltip explanations for these apps, it would be nice if we can also rename them to further help the user intuit what the service is.' },
 ]} />
+
+This project taught me that <span class="highlight">analysis has to go beyond success rates</span>, especially since <span class="highlight">test participants can be more motivated to finish a task than real users</span>.
+
+For instance, every participant added a favorite in our lo-fi test, but 4 of them said the edit icon didn't tell them they could add one, and all 4 expected a "+" instead. Looking only at completion would have hidden that. Real students might give up and find another way instead, since our interviews showed that most of them simply bookmark the Pratt apps they use most in their browser.
