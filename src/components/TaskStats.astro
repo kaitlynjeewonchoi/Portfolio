@@ -20,9 +20,8 @@ const { items, unit = 'participants' } = Astro.props;
   .stat { background: var(--background-accent); border: 1px solid var(--border-accent); border-radius: 12px; padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
   .stat.low { background: var(--background-negative); border-color: var(--border-negative); }
   .task { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--text-primary); }
-  /* The unit sits on the number's vertical center; 4px of bottom padding lifts it to line up with the digits. */
   .row { display: flex; align-items: center; gap: var(--space-3); }
   .value { font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-accent); white-space: nowrap; }
   .low .value { color: var(--text-negative); }
-  .unit { font-size: 14px; line-height: 22px; padding-bottom: 4px; color: var(--text-primary); }
+  .unit { font-size: 14px; line-height: 22px; color: var(--text-primary); }
 </style>
