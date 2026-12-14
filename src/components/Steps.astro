@@ -1,0 +1,19 @@
+---
+// Plain numbered list: a bold "1. Title" line and a short description under it.
+interface Props { items: { title: string; text: string }[] }
+const { items } = Astro.props;
+---
+<ol class="steps">
+  {items.map((s, i) => (
+    <li>
+      <div class="title">{i + 1}. {s.title}</div>
+      <p>{s.text}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .steps { list-style: none; padding: 0; margin: var(--space-6) 0; display: flex; flex-direction: column; gap: var(--space-3); }
+  .title { font-size: 16px; line-height: 26px; font-weight: 600; color: var(--text-primary); }
+  p { margin: 0 !important; font-size: 16px; line-height: 26px; color: var(--text-primary); }
+</style>

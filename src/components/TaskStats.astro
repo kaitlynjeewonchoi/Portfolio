@@ -1,9 +1,10 @@
 ---
 // Task success summary cards. low: true shows the card in red.
-interface Props { items: { task: string; value: string; low?: boolean }[]; unit?: string }
-const { items, unit = 'participants' } = Astro.props;
+// tone: 'accent' (blue, default) or 'highlight' (yellow, for user needs).
+interface Props { items: { task: string; value: string; low?: boolean }[]; unit?: string; tone?: 'accent' | 'highlight' }
+const { items, unit = 'participants', tone = 'accent' } = Astro.props;
 ---
-<div class="task-stats">
+<div class:list={['task-stats', `tone-${tone}`]}>
   {items.map((s) => (
     <div class:list={['stat', { low: s.low }]}>
       <div class="task">{s.task}</div>
@@ -23,5 +24,7 @@ const { items, unit = 'participants' } = Astro.props;
   .row { display: flex; align-items: center; gap: var(--space-3); }
   .value { font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-accent); white-space: nowrap; }
   .low .value { color: var(--text-negative); }
+  .tone-highlight .stat { background: var(--background-highlight); border-color: var(--border-highlight); }
+  .tone-highlight .value { color: var(--text-highlight); }
   .unit { font-size: 14px; line-height: 22px; color: var(--text-primary); }
 </style>

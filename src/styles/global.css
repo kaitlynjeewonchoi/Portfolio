@@ -20,6 +20,9 @@
   --red-50: #fbeeec;
   --red-200: #edc3bd;
   --red-700: #a33a2e;
+  --yellow-50: #fefaed;
+  --yellow-200: #fce9ac;
+  --yellow-700: #8a6100;
 
   /* Color roles */
   --background-default: var(--neutral-0);
@@ -37,6 +40,9 @@
   --text-negative: var(--red-700);
   --background-negative: var(--red-50);
   --border-negative: var(--red-200);
+  --text-highlight: var(--yellow-700);
+  --background-highlight: var(--yellow-50);
+  --border-highlight: var(--yellow-200);
 
   /* Spacing (4px base) */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
@@ -112,3 +118,5 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 
 /* Negative highlight for low stats in text: <span class="negative">1 of 6</span> */
 .negative { color: var(--text-negative); font-weight: 600; }
+/* Yellow highlight for user needs: <span class="highlight">two main user needs</span> */
+.highlight { color: var(--text-highlight); font-weight: 600; }

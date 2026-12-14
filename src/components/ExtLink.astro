@@ -1,0 +1,13 @@
+---
+import MaterialIcon from './MaterialIcon.astro';
+// Inline text link that opens in a new tab, with a link-out icon after the text.
+interface Props { href: string }
+const { href } = Astro.props;
+---
+<style>
+  .ext-link { white-space: nowrap; text-underline-offset: 2px; }
+  .ext-link :global(svg) { display: inline-block; vertical-align: -2px; margin-left: 2px; }
+  .ext-link:hover { color: var(--text-accent); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+<a class="ext-link" href={href} target="_blank" rel="noopener noreferrer"><slot /><MaterialIcon name="open_in_new" /><span class="sr-only">(opens in a new tab)</span></a>

@@ -1,17 +1,22 @@
 ---
 // Folder tabs that switch between annotation images (Tab component in the Figma design system).
 // The active tab takes its panel's tint (tone) and sits flush on top of the image.
+// icon: optional number (1–3) shown right of the label, like the Tab component's "Show icon" option.
 import ExpandableImage from './ExpandableImage.astro';
-interface Tab { label: string; tone: 'accent' | 'negative'; src: string; alt: string }
-interface Props { id: string; tabs: Tab[] }
-const { id, tabs } = Astro.props;
+import { numberIcons } from './numberIcons';
+interface Tab { label: string; tone: 'accent' | 'negative' | 'neutral'; icon?: number; src: string; alt: string }
+interface Props { id: string; tabs: Tab[]; label?: string }
+const { id, tabs, label = 'Annotated project card' } = Astro.props;
 ---
 <div class="annotation-tabs" data-tabs>
-  <div class="tablist" role="tablist" aria-label="Annotated project card">
+  <div class="tablist" role="tablist" aria-label={label}>
     {tabs.map((t, i) => (
       <button type="button" role="tab" class:list={['tab', `tone-${t.tone}`]} id={`${id}-tab-${i}`}
         aria-controls={`${id}-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
         {t.label}
+        {t.icon && numberIcons[t.icon - 1] && (() => { const ic = numberIcons[t.icon! - 1]; return (
+          <svg class="icon" width="16" height="16" viewBox={ic.vb} aria-hidden="true" focusable="false"><path d={ic.d} /></svg>
+        ); })()}
       </button>
     ))}
   </div>
@@ -53,12 +58,16 @@ const { id, tabs } = Astro.props;
     height: 40px; padding: 0 16px; border: 0; border-radius: 12px 12px 0 0;
     font: inherit; font-size: 14px; line-height: 22px; font-weight: 400;
     background: var(--background-muted); color: var(--text-secondary); cursor: pointer;
+    display: inline-flex; align-items: center; gap: var(--space-1);
     transition: background-color 0.15s, color 0.15s;
   }
+  .tab .icon { fill: currentColor; flex: none; }
   .tab:hover { background: var(--neutral-200); color: var(--text-primary); }
   .tab[aria-selected='true'] { font-weight: 700; line-height: 20px; cursor: default; }
   .tab.tone-accent[aria-selected='true'] { background: var(--background-accent); color: var(--text-accent); }
   .tab.tone-negative[aria-selected='true'] { background: var(--background-negative); color: var(--text-negative); }
+  .tab.tone-neutral[aria-selected='true'] { background: var(--background-subtle); color: var(--text-primary); }
+  @media (max-width: 480px) { .tab { padding: 0 12px; } }
   .tab:focus-visible { outline: 2px solid var(--text-accent); outline-offset: -2px; }
   .panel :global(.in-tabs) { margin: 0; }
 </style>
