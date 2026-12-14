@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ImageViewer from '../../components/ImageViewer.astro';
 
 export async function getStaticPaths() {
   const work = await getCollection('work', (e) => !e.data.comingSoon);
@@ -26,6 +27,7 @@ const toc = [{ slug: 'overview', text: 'Overview' }, ...headings.filter((h) => h
       <h1 id="overview" class="h1">{entry.data.title}</h1>
       <Content />
     </article>
+    <ImageViewer />
   </main>
 </Base>
 

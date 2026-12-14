@@ -9,6 +9,8 @@ order: 1
 import ProjectMeta from '../../components/ProjectMeta.astro';
 import ResearchMap from '../../components/ResearchMap.astro';
 import Figure from '../../components/Figure.astro';
+import ExpandableImage from '../../components/ExpandableImage.astro';
+import AnnotationTabs from '../../components/AnnotationTabs.astro';
 import TaskStats from '../../components/TaskStats.astro';
 import Blockers from '../../components/Blockers.astro';
 import PullQuote from '../../components/PullQuote.astro';
@@ -80,12 +82,12 @@ Each research question below shaped a different part of the protocol:
 
 ### Educators struggled to judge whether a project fits their class.
 
-We recorded whether each participant met the success condition for each task:
+We recorded the **success rates** for each task:
 
 <TaskStats items={[
-  { task: 'Task 2: Find a project', value: '3/6' },
-  { task: 'Task 3: Evaluate project', value: '1/6', low: true },
-  { task: 'Task 4: Plan an assignment', value: '2/6', low: true },
+  { task: 'Task 2: Find a project', value: '3 of 6' },
+  { task: 'Task 3: Evaluate project', value: '1 of 6', low: true },
+  { task: 'Task 4: Plan an assignment', value: '2 of 6', low: true },
 ]} />
 
 While participants successfully found the ‘Transcribe and Review’ page that lists projects, <span class="negative">most of them struggled to find the right project for their classroom</span>. To understand where users had the most difficulty, we logged notable quotes from each session and ran a thematic analysis.
@@ -108,8 +110,7 @@ The analysis surfaced seven usability issues in total, and we each took one of t
   { title: 'Dense descriptions', text: 'Every card shows a preview of the first three lines of the project description. Some participants were overwhelmed by the long descriptions, especially as the cards are stacked one after another on the page.' },
 ]} />
 
-<Figure
-  bare
+<ExpandableImage
   src="/images/stc-project-cards-current.svg"
   alt="Current project cards on the ‘Transcribe and Review’ page, annotated with the three blockers. 1, Lack of guidance: participants were looking for cues such as relevant subjects or target audience; quote: “Maybe if it said… we recommend this if you are interested in learning about [certain subjects], that would be helpful.” 2, Inconsistent placement of relevant information: details educators looked for, like time period or subject key words, were often missing or scattered in different places. 3, Dense descriptions: participants found the 3-line description previews overwhelming and hard to scan for anything relevant to their teaching; quote: “The way that [projects are] labeled right now, it’s just way too much work for me to think through.”"
 />
@@ -118,13 +119,18 @@ The analysis surfaced seven usability issues in total, and we each took one of t
 
 ### Add teaching guidance, place key details consistently, and shorten descriptions.
 
-To help educators quickly discern whether a project fits their course, I proposed **three changes** on the project card that each correspond to the identified blockers:
+To help educators quickly discern whether a project fits their course, I proposed **three solutions** on the project card that each correspond to the identified blockers:
 
-<Figure
-  bare
-  src="/images/stc-project-card-recommended.svg"
-  alt="Recommended project card design, annotated. 1, Additional guidance: a ‘How educators can use this’ dropdown suggests a sample lesson plan with assignment instructions and learning objectives. 2-1, Consistent placement of relevant information: subject key words are always shown as tags within the same dropdown. 2-2: the time period is always listed with the document source details and marked with a recognizable icon. 3, Shorter description: a one-sentence summary replaces the full description, and its muted text color lets details relevant to educators stand out."
-/>
+<Blockers tone="accent" items={[
+  { title: 'Additional guidance', text: 'The ‘How educators can use this’ dropdown shows relevant subjects and how a project could be applied to a lesson, helping educators quickly judge its usefulness without reading the full description.' },
+  { title: 'Consistent placement of relevant information', text: 'Placing key details in the same spot on every card helps educators know where to find the information they need.' },
+  { title: 'Shorter description', text: 'A one-sentence summary of the project explains the gist of each project at a glance. The text is also a lighter (but still accessible) color that helps details relevant to educators stand out more.' },
+]} />
+
+<AnnotationTabs id="recommendation" tabs={[
+  { label: 'Solutions', tone: 'accent', src: '/images/stc-project-card-recommended.svg', alt: 'Recommended project card design, annotated. 1, Additional guidance: a ‘How educators can use this’ dropdown suggests a sample lesson plan with assignment instructions and learning objectives. 2-1, Consistent placement of relevant information: subject key words are always shown as tags within the same dropdown. 2-2: the time period is always listed with the document source details and marked with a recognizable icon. 3, Shorter description: a one-sentence summary replaces the full description, and its muted text color lets details relevant to educators stand out.' },
+  { label: 'Blockers', tone: 'negative', src: '/images/stc-project-cards-current.svg', alt: 'Current project cards on the ‘Transcribe and Review’ page, annotated with the three blockers. 1, Lack of guidance: participants were looking for cues such as relevant subjects or target audience; quote: “Maybe if it said… we recommend this if you are interested in learning about [certain subjects], that would be helpful.” 2, Inconsistent placement of relevant information: details educators looked for, like time period or subject key words, were often missing or scattered in different places. 3, Dense descriptions: participants found the 3-line description previews overwhelming and hard to scan for anything relevant to their teaching; quote: “The way that [projects are] labeled right now, it’s just way too much work for me to think through.”' },
+]} />
 
 ## Impact
 
@@ -133,7 +139,7 @@ To help educators quickly discern whether a project fits their course, I propose
 We put our data, detailed analysis, and recommendations in a report and presented key insights to Stephanie, a stakeholder who has a background in education herself. Drawing on her experience designing resources for teachers, she confirmed the recommendations address what teachers need on the website:
 
 <PullQuote by="Stephanie Greenhut, STC program manager">
-“Your recommendations were really, really spot on with priorities for teachers using sites (...) you gotta give them what they want or they’re going away.”
+“Your recommendations were really, really spot on with priorities for teachers using sites {"(...)"} you gotta give them what they want or they’re going away.”
 </PullQuote>
 
 Stephanie mentioned that the STC team was already working on ideas similar to some of our recommendations prior to our involvement. Once these changes ship, we would be able to truly validate our solutions through follow-up interviews or usage data.

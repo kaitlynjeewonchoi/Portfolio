@@ -1,0 +1,32 @@
+---
+// An annotation image with an "Expand image" button (40×40, 20px from the bottom-right corner).
+// Clicking it opens the image full screen in the shared viewer (ImageViewer.astro, rendered once by the case study page).
+interface Props { src: string; alt: string; class?: string }
+const { src, alt, class: cls } = Astro.props;
+---
+<figure class:list={['expandable', cls]}>
+  <img src={src} alt={alt} loading="lazy" />
+  <button type="button" class="expand" data-expand-src={src} data-expand-alt={alt} aria-label="Expand image" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z" /></svg>
+  </button>
+</figure>
+
+<style>
+  .expandable { position: relative; margin: var(--space-6) 0; }
+  .expandable img { width: 100%; height: auto; display: block; }
+  .expand {
+    position: absolute; right: 20px; bottom: 20px;
+    width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--neutral-900); color: var(--neutral-0); cursor: pointer;
+    transition: background-color 0.15s;
+  }
+  .expand:hover { background: var(--neutral-700); }
+  .expand svg { fill: currentColor; }
+  .expand:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 2px; }
+  /* On small screens the image is too short to overlay the button without covering annotations: put it below, right-aligned. */
+  @media (max-width: 640px) {
+    .expandable { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); }
+    .expand { position: static; width: 36px; height: 36px; }
+  }
+</style>
